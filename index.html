@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>최미은 — 리테일 오퍼레이션 포트폴리오</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard Font (가독성 높은 한글 폰트의 표준) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <!-- FontAwesome 아이콘 라이브러리 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0A0F1D', // 메인 배경: 딥 다크 네이비
+                            card: '#131B2E',    // 카드 배경: 중간 톤 네이비
+                            border: '#1E294B',  // 경계선: 슬레이트 네이비
+                        },
+                        crimson: {
+                            DEFAULT: '#DC2626', // 포인트 액센트: 크림슨 레드
+                            glow: '#EF4444',
+                        },
+                        electric: {
+                            DEFAULT: '#2563EB', // 서브 액센트: 일렉트릭 블루
+                            glow: '#3B82F6',
+                        },
+                        cream: '#F1F5F9',       // 본문 텍스트용 연한 그레이/크림
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #0A0F1D;
+            color: #F1F5F9;
+        }
+        
+        /* 스무스한 맞춤형 스크롤바 디자인 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0F1D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E294B;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563EB;
+        }
+
+        /* 텍스트 가독성을 극대화하기 위한 자간 조절 */
+        .text-readable {
+            letter-spacing: -0.02em;
+            line-height: 1.625;
+        }
+
+        /* 호버 시 텍스트 밑줄 애니메이션 */
+        .hover-underline-anim {
+            position: relative;
+        }
+        .hover-underline-anim::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1.5px;
+            bottom: -3px;
+            left: 0;
+            background-color: #2563EB;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+        .hover-underline-anim:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* 상단 이동 버튼 전용 흐림 효과 */
+        .glass-panel {
+            background: rgba(19, 27, 46, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px border #1E294B;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- 스위스 스타일의 미니멀 미세 그리드 배경선 (시각적 깊이감 제공) -->
+    <div class="fixed inset-0 grid grid-cols-4 md:grid-cols-12 gap-0 pointer-events-none z-0 opacity-10">
+        <div class="border-r border-navy-border h-full"></div>
+        <div class="border-r border-navy-border h-full"></div>
+        <div class="border-r border-navy-border h-full"></div>
+        <div class="border-r border-navy-border h-full"></div>
+        <div class="border-r border-navy-border h-full hidden md:block"></div>
+        <div class="border-r border-navy-border h-full hidden md:block"></div>
+        <div class="border-r border-navy-border h-full hidden md:block"></div>
+        <div class="border-r border-navy-border h-full hidden md:block"></div>
+        <div class="border-r border-navy-border h-full hidden md:block"></div>
+        <div class="border-r border-navy-border h-full hidden md:block"></div>
+        <div class="border-r border-navy-border h-full hidden md:block"></div>
+        <div class="h-full hidden md:block"></div>
+    </div>
+
+    <!-- 상단 고정 내비게이션 바 -->
+    <nav class="fixed w-full border-b border-navy-border bg-navy/90 backdrop-blur-md z-50">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 flex justify-between items-center h-20">
+            <!-- 브랜드 로고타입 -->
+            <div class="flex items-center space-x-3">
+                <a href="#" class="font-bold text-lg tracking-tight hover:opacity-80 transition-opacity flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-crimson"></span>
+                    <span class="text-white">최미은</span>
+                    <span class="text-electric font-semibold text-xs py-0.5 px-2 bg-electric/10 rounded-full border border-electric/20">리테일 오퍼레이션</span>
+                </a>
+            </div>
+
+            <!-- 대메뉴 링크 -->
+            <div class="hidden md:flex items-center space-x-10 text-xs tracking-wider font-semibold text-slate-400">
+                <a href="#about" class="hover-underline-anim hover:text-white transition-colors">01 / 소개 및 강점</a>
+                <a href="#matcher" class="hover-underline-anim hover:text-white transition-colors">02 / 핵심 가치 검증</a>
+                <a href="#experience" class="hover-underline-anim hover:text-white transition-colors">03 / 경력 요약</a>
+                <a href="#projects" class="hover-underline-anim hover:text-white transition-colors">04 / 프로젝트 성과</a>
+                <a href="#contact" class="hover-underline-anim hover:text-white transition-colors">05 / 제안 및 연락처</a>
+            </div>
+
+            <!-- 모바일용 메뉴 제어 토글 버튼 -->
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-btn" class="flex items-center p-2 text-slate-300 hover:text-white transition-colors" aria-label="메뉴 토글">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-navy-border bg-navy w-full transition-all duration-300">
+            <div class="px-6 py-8 flex flex-col space-y-6 text-sm font-semibold text-slate-400">
+                <a href="#about" class="hover:text-white transition-colors">01 / 소개 및 강점</a>
+                <a href="#matcher" class="hover:text-white transition-colors">02 / 핵심 가치 검증</a>
+                <a href="#experience" class="hover:text-white transition-colors">03 / 경력 요약</a>
+                <a href="#projects" class="hover:text-white transition-colors">04 / 프로젝트 성과</a>
+                <a href="#contact" class="hover:text-white transition-colors">05 / 제안 및 연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 메인 대문 영역 (비대칭 레이아웃) -->
+    <header id="about" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden z-10 border-b border-navy-border">
+        <!-- 배경의 일렉트릭 블루 & 크림슨 레드 은은한 빛 퍼짐 효과 (고급스러움 강조) -->
+        <div class="absolute top-20 right-[-10%] w-[450px] h-[450px] rounded-full bg-electric/10 blur-[140px] pointer-events-none -z-10"></div>
+        <div class="absolute bottom-10 left-[-10%] w-[350px] h-[350px] rounded-full bg-crimson/5 blur-[120px] pointer-events-none -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- 타이틀 및 강점 요약 (8열 배정) -->
+                <div class="lg:col-span-8 flex flex-col">
+                    <div class="inline-flex items-center space-x-2 text-xs font-bold text-electric mb-6 tracking-wider">
+                        <span>[ 리테일 매니지먼트 전문 포트폴리오 ]</span>
+                        <span class="w-1.5 h-1.5 bg-crimson rounded-full"></span>
+                        <span>최미은</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] text-white">
+                        오프라인의 매력을 극대화하고,<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-crimson via-rose-500 to-electric">글로벌 소통 역량</span>을 융합하는<br>
+                        리테일 오퍼레이션 전문가.
+                    </h1>
+                    
+                    <p class="mt-8 text-slate-300 text-base md:text-lg max-w-2xl text-readable">
+                        현대백화점 대구점 프리미엄 테이블웨어 브랜드 매니저로 근무하며 <strong class="text-white">7년 이상의 매장 총괄 및 VMD(비주얼 머천다이징) 핵심 노하우</strong>를 축적했습니다. 유럽 몰타에 위치한 글로벌 기업에서의 협업 경험을 완벽히 흡수하여, 보다 넓은 비즈니스 스케일과 수평적 문화 속에서 <strong class="text-white">최고 수준의 고객 경험</strong>을 주도적으로 설계할 역량을 갖추고 있습니다.
+                    </p>
+
+                    <div class="mt-10 flex flex-wrap gap-4">
+                        <a href="#matcher" class="bg-crimson hover:bg-red-700 text-white font-bold tracking-wider text-xs py-4 px-8 rounded-md transition-all duration-300 shadow-lg shadow-crimson/25">
+                            핵심 가치 매칭 검증하기 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#projects" class="border border-navy-border hover:border-slate-500 bg-navy-card/50 text-slate-300 hover:text-white font-bold tracking-wider text-xs py-4 px-8 rounded-md transition-all duration-300">
+                            성과 프로젝트 아카이브
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 핵심 수치 요약 패널 (4열 배정) -->
+                <div class="lg:col-span-4 border border-navy-border bg-navy-card/40 p-8 rounded-xl flex flex-col justify-between h-full relative group">
+                    <div class="absolute top-0 left-0 w-full h-[3px] bg-electric rounded-t-xl"></div>
+                    <div>
+                        <div class="text-[11px] font-bold text-slate-500 mb-8 flex justify-between tracking-widest">
+                            <span>핵심 데이터 요약</span>
+                            <span>[01]</span>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <span class="block text-4xl font-extrabold text-crimson tracking-tight">7년 이상</span>
+                                <span class="text-xs font-semibold text-slate-400 block mt-1">리테일 총괄 운영 및 현장 판매전략 수립</span>
+                            </div>
+                            <hr class="border-navy-border">
+                            <div>
+                                <span class="block text-4xl font-extrabold text-electric tracking-tight">120%</span>
+                                <span class="text-xs font-semibold text-slate-400 block mt-1">오프라인 지점 매출 목표 상시 초과달성</span>
+                            </div>
+                            <hr class="border-navy-border">
+                            <div>
+                                <span class="block text-4xl font-extrabold text-white tracking-tight">유럽 몰타</span>
+                                <span class="text-xs font-semibold text-slate-400 block mt-1">글로벌 기업 현업 기반의 정밀 영어 소통</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-navy-border flex items-center justify-between text-slate-400 text-xs font-semibold">
+                        <span>거주지</span>
+                        <span class="text-white">대한민국 대구광역시</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- 핵심 가치 검증 매처 (인터랙티브 기능 제공) -->
+    <section id="matcher" class="py-24 border-b border-navy-border bg-navy-card/20 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- 왼쪽 고정형 안내 패널 -->
+                <div class="lg:col-span-4 lg:sticky lg:top-28 h-fit">
+                    <div class="text-xs font-bold text-electric mb-4 tracking-wider">02 / 핵심 역량 적합성</div>
+                    <h2 class="text-3xl font-extrabold text-white tracking-tight leading-none mb-6">
+                        리테일 오퍼레이션<br>핵심 가치 매처
+                    </h2>
+                    <p class="text-slate-400 text-sm text-readable mb-8">
+                        리테일 분야에서 최미은 님이 검증해 낸 탁월함의 지표들을 4가지 핵심 원칙에 맞추어 검증해 드립니다. 아래 각 버튼을 눌러 상세 실무 근거를 즉시 파악해 보세요.
+                    </p>
+                    
+                    <!-- 핵심 원칙 인터랙티브 탭 버튼 -->
+                    <div class="space-y-3" id="principle-buttons">
+                        <button onclick="activatePrinciple('obsess')" class="w-full text-left border border-navy-border hover:border-electric p-4 flex items-center justify-between rounded-lg transition-all duration-300 group focus:outline-none bg-navy/60" id="btn-obsess">
+                            <span class="text-xs font-bold group-hover:text-white transition-colors text-electric" id="lbl-obsess">01. 고객 경험 최우선 (Customer-Centric)</span>
+                            <i class="fas fa-angle-right text-xs text-slate-500 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button onclick="activatePrinciple('ownership')" class="w-full text-left border border-navy-border hover:border-electric p-4 flex items-center justify-between rounded-lg transition-all duration-300 group focus:outline-none bg-navy/60" id="btn-ownership">
+                            <span class="text-xs font-bold group-hover:text-white transition-colors text-slate-400" id="lbl-ownership">02. 주도적 오너십 (Strong Ownership)</span>
+                            <i class="fas fa-angle-right text-xs text-slate-500 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button onclick="activatePrinciple('deep')" class="w-full text-left border border-navy-border hover:border-electric p-4 flex items-center justify-between rounded-lg transition-all duration-300 group focus:outline-none bg-navy/60" id="btn-deep">
+                            <span class="text-xs font-bold group-hover:text-white transition-colors text-slate-400" id="lbl-deep">03. 디테일과 재고 제어 (Detail-Oriented)</span>
+                            <i class="fas fa-angle-right text-xs text-slate-500 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button onclick="activatePrinciple('global')" class="w-full text-left border border-navy-border hover:border-electric p-4 flex items-center justify-between rounded-lg transition-all duration-300 group focus:outline-none bg-navy/60" id="btn-global">
+                            <span class="text-xs font-bold group-hover:text-white transition-colors text-slate-400" id="lbl-global">04. 글로벌 협업 역량 (Global Collaboration)</span>
+                            <i class="fas fa-angle-right text-xs text-slate-500 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 매치 내용 상세 표시 판넬 -->
+                <div class="lg:col-span-8 border border-navy-border bg-navy-card/50 p-8 sm:p-12 rounded-xl relative overflow-hidden flex flex-col justify-between min-h-[440px]">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-electric/5 rounded-full blur-2xl pointer-events-none"></div>
+                    
+                    <!-- 카드 상단 정보 -->
+                    <div class="flex items-center justify-between text-xs text-slate-500 mb-8 font-mono">
+                        <span>선택된 핵심 가치 통합 검증</span>
+                        <span id="card-status-code" class="text-electric font-semibold">활성화: 고객_경험_최우선</span>
+                    </div>
+
+                    <!-- 선택 가치에 따른 동적 렌더링 영역 -->
+                    <div class="space-y-6 flex-grow transition-opacity duration-300" id="synergy-content-area">
+                        
+                        <!-- 1. 고객 경험 최우선 (기본 활성화) -->
+                        <div id="syn-obsess" class="space-y-6">
+                            <h3 class="text-2xl font-bold text-white tracking-tight">
+                                "맞춤형 라이프스타일 큐레이션 및 완벽한 소통 기반 단골 형성"
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base text-readable">
+                                현대백화점 대구점 오덴세 근무 및 데일리라이크 대구 매장 지점 운영 과정에서, 내방 고객 개개인의 주거 특성 및 테이블 세팅 니즈를 면밀히 분석하는 '1:1 공간 큐레이션' 서비스를 실현했습니다. 고객 맞춤 제안을 통해 연계 구매율과 객단가를 높였으며, 밀착 단골 케어로 지속 가능한 오프라인 매출 파이프라인을 다졌습니다.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                                <div class="bg-navy/80 p-5 rounded-lg border-l-2 border-crimson">
+                                    <span class="block text-xs font-bold text-crimson">현업 기여도</span>
+                                    <p class="text-xs text-slate-300 mt-2">고객 경험을 핵심 지표로 관리하여 고객의 불만을 사전에 예방하고 고객 여정의 정성적인 감동 가치를 창출합니다.</p>
+                                </div>
+                                <div class="bg-navy/80 p-5 rounded-lg border-l-2 border-electric">
+                                    <span class="block text-xs font-bold text-electric">구체적 성과 지표</span>
+                                    <p class="text-xs text-slate-300 mt-2">지속적인 밀착형 CRM 관리 활성화를 통해 지점 고객 재방문 비중 40% 이상 유지 유도.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. 주도적 오너십 -->
+                        <div id="syn-ownership" class="hidden space-y-6">
+                            <h3 class="text-2xl font-bold text-white tracking-tight">
+                                "지점 예산 수립부터 인력 관리까지, 독립 지점의 사업가적 운영"
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base text-readable">
+                                단순 매장 세일즈를 뛰어넘어, 오덴세 및 데일리라이크의 대구 총괄 매니저로서 지점 손익 계산(P&L), 월간 판매 목표 달성 로드맵 구축, 신규 크루에 대한 전문적인 세일즈 코칭 시스템 수립 등 본사 가이드라인에 구애받지 않는 능동적 오너십 태도로 매출 성장의 구심점 역할을 했습니다.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                                <div class="bg-navy/80 p-5 rounded-lg border-l-2 border-crimson">
+                                    <span class="block text-xs font-bold text-crimson">현업 기여도</span>
+                                    <p class="text-xs text-slate-300 mt-2">주도적으로 업무 범위를 확장하고 손익 구조에 입각하여 리스크 관리를 직접 조율하는 책임 중심 경영이 가능합니다.</p>
+                                </div>
+                                <div class="bg-navy/80 p-5 rounded-lg border-l-2 border-electric">
+                                    <span class="block text-xs font-bold text-electric">구체적 성과 지표</span>
+                                    <p class="text-xs text-slate-300 mt-2">본사 수립 연간 매출 최대 목표치 초과 달성 및 지점 인건비 가이드라인 범위 내 안정화 달성.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. 디테일과 재고 제어 -->
+                        <div id="syn-deep" class="hidden space-y-6">
+                            <h3 class="text-2xl font-bold text-white tracking-tight">
+                                "수치 기반 재고 제어와 비주얼 머천다이징(VMD) 정교화"
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base text-readable">
+                                다품종 고회전 상품군(식기류 및 홈데코용 소품)의 완벽한 발주 관리를 위해 WMS 기반의 주간 출고 및 판매 통계를 철저히 계량화하여 관리했습니다. 백화점의 엄격한 VMD 연출 제약을 철저히 충족하는 동시에 트렌디한 공간 브랜딩 연출을 정밀하게 실행해 고객의 시각적 체류 시간을 확대했습니다.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                                <div class="bg-navy/80 p-5 rounded-lg border-l-2 border-crimson">
+                                    <span class="block text-xs font-bold text-crimson">현업 기여도</span>
+                                    <p class="text-xs text-slate-300 mt-2">이커머스 물류 및 판매 지표 속에서 보이지 않는 디테일의 오차를 점검하고, 데이터 기반 보틀넥 해결책을 수립합니다.</p>
+                                </div>
+                                <div class="bg-navy/80 p-5 rounded-lg border-l-2 border-electric">
+                                    <span class="block text-xs font-bold text-electric">구체적 성과 지표</span>
+                                    <p class="text-xs text-slate-300 mt-2">수요 예측 프로세스를 도입하여 장기 미판매 재고 발생 비중을 이전 대비 15% 이상 감축 성공.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. 글로벌 협업 역량 -->
+                        <div id="syn-global" class="hidden space-y-6">
+                            <h3 class="text-2xl font-bold text-white tracking-tight">
+                                "다국적 소통 체계와 빠른 수평적 조직 경험 (몰타 에볼루션)"
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base text-readable">
+                                유럽 몰타에 소재한 스웨덴계 글로벌 엔터테인먼트 그룹인 에볼루션(Evolution) 본사에서 활약하며, 전 세계 약 30개국 출신의 크루 및 기술 개발팀과 100% 영어 환경에서 수평적 의사소통 체계를 완벽하게 경험했습니다. 실시간 비즈니스 라이브 방송의 한국 전담 진행자로서 위기 상황 대처 능력을 발휘했습니다.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                                <div class="bg-navy/80 p-5 rounded-lg border-l-2 border-crimson">
+                                    <span class="block text-xs font-bold text-crimson">현업 기여도</span>
+                                    <p class="text-xs text-slate-300 mt-2">외국계 파트너십, 글로벌 소싱 협력, 대내외 영문 이메일 소통 및 기술적 협력 관계를 긴밀하고 정확하게 통제합니다.</p>
+                                </div>
+                                <div class="bg-navy/80 p-5 rounded-lg border-l-2 border-electric">
+                                    <span class="block text-xs font-bold text-electric">구체적 성과 지표</span>
+                                    <p class="text-xs text-slate-300 mt-2">100% 영어를 사용한 다국적 부서와의 협업을 완수하고 크로스컬처 이슈 최소화 기여.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 하단 신뢰도 영역 -->
+                    <div class="mt-8 pt-6 border-t border-navy-border flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-mono">가치 검증 상태: 적합성 분석 완료</span>
+                        <div class="flex space-x-1">
+                            <span class="w-2 h-2 rounded-full bg-crimson"></span>
+                            <span class="w-2 h-2 rounded-full bg-electric"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 경력 요약 (깔끔한 타임라인형 배치) -->
+    <section id="experience" class="py-24 border-b border-navy-border relative">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <div class="text-xs font-bold text-electric mb-4 tracking-wider">03 / 커리어 요약</div>
+                    <h2 class="text-4xl font-extrabold tracking-tight text-white uppercase">주요 경력 로드맵</h2>
+                </div>
+                <div class="text-slate-500 text-xs font-mono mt-4 md:mt-0">
+                    리테일 전문가로서의 점진적 도약 과정
+                </div>
+            </div>
+
+            <!-- 스위스 스타일의 구분선 타임라인 그리드 -->
+            <div class="border-t border-navy-border">
+                
+                <!-- 경력 라인 1: Evolution Malta -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 py-10 border-b border-navy-border hover:bg-navy-card/30 transition-colors duration-300 px-4 group rounded-md">
+                    <div class="md:col-span-2">
+                        <span class="text-sm font-bold text-crimson block">2025.05 - 2026.02</span>
+                        <span class="block text-xs text-slate-500 mt-1">유럽 몰타 (Mriehel)</span>
+                    </div>
+                    <div class="md:col-span-4">
+                        <h3 class="text-xl font-bold text-white group-hover:text-electric transition-colors">에볼루션 (Evolution)</h3>
+                        <span class="text-xs text-slate-400 block mt-1">한국 담당 라이브 프레젠터 및 브랜드 대사</span>
+                    </div>
+                    <div class="md:col-span-6">
+                        <p class="text-sm text-slate-300 text-readable">
+                            스웨덴계 글로벌 라이브 미디어 솔루션 본사에서 근무하며 다국적 엔지니어, 다국적 딜러 서비스 기획 부서와 원활하게 소통했습니다. 수평적 구조 안에서 엄격하게 규정된 무결성 가이드라인을 실시간 모니터링 및 준수하며 채널 인센티브 유지에 기여했습니다.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-navy-card border border-navy-border text-slate-300 px-2.5 py-1 rounded-md font-semibold">글로벌 커뮤니케이션</span>
+                            <span class="text-[10px] bg-navy-card border border-navy-border text-slate-300 px-2.5 py-1 rounded-md font-semibold">실무 영문 이메일링</span>
+                            <span class="text-[10px] bg-navy-card border border-navy-border text-slate-300 px-2.5 py-1 rounded-md font-semibold">브랜드 가이드 준수</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 경력 라인 2: Odense -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 py-10 border-b border-navy-border hover:bg-navy-card/30 transition-colors duration-300 px-4 group rounded-md">
+                    <div class="md:col-span-2">
+                        <span class="text-sm font-bold text-crimson block">2018 - 2024</span>
+                        <span class="block text-xs text-slate-500 mt-1">대한민국 대구</span>
+                    </div>
+                    <div class="md:col-span-4">
+                        <h3 class="text-xl font-bold text-white group-hover:text-electric transition-colors">오덴세 (Odense)</h3>
+                        <span class="text-xs text-slate-400 block mt-1">현대백화점 대구점 / 지점장 (지점 총괄 매니저)</span>
+                    </div>
+                    <div class="md:col-span-6">
+                        <p class="text-sm text-slate-300 text-readable">
+                            프리미엄 테이블웨어 리빙 브랜드 '오덴세'의 현대백화점 지점 운영 및 현장 판매 전략 수립 전반을 주도했습니다. 타겟 마케팅 및 CRM 분석 기반 판매 대응 전략을 적용했으며, 본사 통합 비주얼 가이드를 지점 고객 타겟에 맞춰 로컬 브랜딩화하여 지점 매출 최고 기록 달성에 크게 기여했습니다.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-navy-card border border-navy-border text-slate-300 px-2.5 py-1 rounded-md font-semibold">지점 총괄 오너십</span>
+                            <span class="text-[10px] bg-navy-card border border-navy-border text-slate-300 px-2.5 py-1 rounded-md font-semibold">지점 매출 손익 및 재고</span>
+                            <span class="text-[10px] bg-navy-card border border-navy-border text-slate-300 px-2.5 py-1 rounded-md font-semibold">세일즈 크루 육성</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 경력 라인 3: Dailylike -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 py-10 border-b border-navy-border hover:bg-navy-card/30 transition-colors duration-300 px-4 group rounded-md">
+                    <div class="md:col-span-2">
+                        <span class="text-sm font-bold text-crimson block">2014 - 2016</span>
+                        <span class="block text-xs text-slate-500 mt-1">대한민국 대구</span>
+                    </div>
+                    <div class="md:col-span-4">
+                        <h3 class="text-xl font-bold text-white group-hover:text-electric transition-colors">데일리라이크 (Dailylike)</h3>
+                        <span class="text-xs text-slate-400 block mt-1">대구 오프라인 지점장 (지점 총괄 매니저)</span>
+                    </div>
+                    <div class="md:col-span-6">
+                        <p class="text-sm text-slate-300 text-readable">
+                            홈데코, 리빙 잡화, 문구 및 홈웨어 카테고리의 종합 지점장으로서 활약했습니다. 수많은 소품 및 텍스타일 카테고리의 SKU들을 유연하게 배열하기 위한 지점 VMD 혁신 기획전과, 내방 타겟에 맞춘 실생활 인테리어 스타일링 제안 프로그램을 도입해 객단가 향상 성과를 거두었습니다.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-navy-card border border-navy-border text-slate-300 px-2.5 py-1 rounded-md font-semibold">카테고리 스타일링</span>
+                            <span class="text-[10px] bg-navy-card border border-navy-border text-slate-300 px-2.5 py-1 rounded-md font-semibold">WMS 입출고 운영</span>
+                            <span class="text-[10px] bg-navy-card border border-navy-border text-slate-300 px-2.5 py-1 rounded-md font-semibold">오프라인 집객 유치</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 학력 정보 배너 -->
+            <div class="mt-16 bg-navy-card/40 border border-navy-border p-6 rounded-lg flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div>
+                    <span class="text-[10px] font-bold text-crimson tracking-wider block">최미은 마케팅 전문 학습 기반</span>
+                    <h4 class="text-base font-bold text-white mt-1">계명대학교 <span class="font-normal text-slate-400">— 패션마케팅 전공 학사 졸업</span></h4>
+                    <p class="text-xs text-slate-500 mt-1 text-readable">마케팅 이론, 브랜딩 소비자행동론 집중 이수 | 졸업작품전시회 홍보팀장으로 소셜 미디어 기반의 타겟 오디언스 프로모션 완수</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-right text-xs text-slate-400 tracking-wider">
+                    2009.03 - 2014.02
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 핵심 프로젝트 및 비즈니스 성과 (카드형 배치) -->
+    <section id="projects" class="py-24 bg-navy relative">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="text-left mb-16">
+                <div class="text-xs font-bold text-electric mb-4 tracking-wider">04 / 핵심 프로젝트 아카이브</div>
+                <h2 class="text-4xl font-extrabold tracking-tight text-white uppercase">실무 성과 프로젝트</h2>
+            </div>
+
+            <!-- 격자형 비대칭 카드 구조 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- 프로젝트 1: 오덴세 지점 매출 성장을 위한 CRM&VMD 결합 프로젝트 (Col 7) -->
+                <div class="lg:col-span-7 border border-navy-border bg-navy-card/40 hover:border-slate-700 transition-all duration-300 p-8 sm:p-10 flex flex-col justify-between group relative rounded-xl">
+                    <div class="absolute top-0 left-0 w-[4px] h-0 group-hover:h-full bg-crimson transition-all duration-500 rounded-l-xl"></div>
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono mb-8">
+                            <span>01 / 프리미엄 리테일 혁신</span>
+                            <span>2018 - 2024</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white leading-tight group-hover:text-electric transition-colors">
+                            현대백화점 대구 오덴세 매장 리브랜딩 및 단골 분석 체계 도입
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-6 text-readable">
+                            전통적인 백화점 채널의 정형화된 세일즈 한계를 극복하기 위해, 시즌 테이블 라이프스타일 전시와 타겟 CRM 데이터 분석을 직접 융합한 핵심 주도 프로젝트입니다. 
+                        </p>
+
+                        <!-- 담당 업무 및 성과 요약 테이블 구조 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 pt-8 border-t border-navy-border">
+                            <div>
+                                <span class="text-xs font-bold text-crimson block mb-2"><i class="fas fa-check-circle mr-1.5"></i> 현장 수행 전략</span>
+                                <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
+                                    <li>시즌성 리빙 테마 맞춤 VMD 매장 재배치</li>
+                                    <li>백화점 VMD 심의 통과 및 자체 브랜딩</li>
+                                    <li>고객 맞춤형 세라믹 추천 카탈로그 개발</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-electric block mb-2"><i class="fas fa-trophy mr-1.5"></i> 입증해 낸 성과</span>
+                                <p class="text-xs text-slate-300 leading-relaxed text-readable">
+                                    지속적인 타겟 제안을 통해 연간 지점 목표 매출 상시 초과 달성 및 우수 단골 비중 전년 동기 대비 20% 이상 향상 성공.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 2: 에볼루션 브랜드 가치 및 실시간 채널 신인도 최적화 (Col 5) -->
+                <div class="lg:col-span-5 border border-navy-border bg-navy-card/40 hover:border-slate-700 transition-all duration-300 p-8 sm:p-10 flex flex-col justify-between group relative rounded-xl">
+                    <div class="absolute top-0 left-0 w-[4px] h-0 group-hover:h-full bg-crimson transition-all duration-500 rounded-l-xl"></div>
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono mb-8">
+                            <span>02 / 글로벌 채널 오퍼레이션</span>
+                            <span>2025.05 - 2026.02</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white leading-tight group-hover:text-electric transition-colors">
+                            에볼루션 라이브 글로벌 진행자 및 서비스 신뢰도 통제
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-6 text-readable">
+                            스웨덴계 대기업 에볼루션 몰타 본사의 주력 디지털 채널 라이브 환경에서 실시간 사용자의 리텐션과 브랜드 일관성을 유지한 글로벌 오퍼레이션 프로젝트입니다.
+                        </p>
+
+                        <!-- 프로젝트 상세 -->
+                        <div class="mt-10 pt-8 border-t border-navy-border space-y-4">
+                            <div>
+                                <span class="text-xs font-bold text-crimson block mb-1.5"><i class="fas fa-check-circle mr-1.5"></i> 핵심 세부 성과</span>
+                                <p class="text-xs text-slate-400 text-readable">
+                                    글로벌 방송 표준 프로세스를 철저히 숙달하고 다국적 기술 복구팀과 실시간 다이렉트 소통을 완수하여 지연 시간 제로 수렴에 기여했습니다.
+                                </p>
+                            </div>
+                            <div class="bg-navy/80 p-4 rounded-lg border-l-2 border-electric text-xs text-slate-300">
+                                <strong>글로벌 역량 시너지:</strong> 시차가 다른 각국 개발 부서 및 엔지니어들과도 장벽 없는 완벽한 영어 업무 처리 가능.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 3: 데일리라이크 오프라인 카테고리 기획전 및 WMS 효율 개선 (Col 5) -->
+                <div class="lg:col-span-5 border border-navy-border bg-navy-card/40 hover:border-slate-700 transition-all duration-300 p-8 sm:p-10 flex flex-col justify-between group relative rounded-xl">
+                    <div class="absolute top-0 left-0 w-[4px] h-0 group-hover:h-full bg-crimson transition-all duration-500 rounded-l-xl"></div>
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono mb-8">
+                            <span>03 / 카테고리 운영 & VMD</span>
+                            <span>2014 - 2016</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white leading-tight group-hover:text-electric transition-colors">
+                            데일리라이크 지점 잡화·홈웨어 카테고리 수요 예측 재고 제어
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-6 text-readable">
+                            홈웨어와 다품종 소품 잡화 등의 물품들을 무작위 배치하지 않고, 분기별 자체 판매량 데이터에 기반해 시각적인 리프레시 배치를 진행한 통합 오퍼레이션 기획입니다.
+                        </p>
+
+                        <!-- 프로젝트 상세 -->
+                        <div class="mt-10 pt-8 border-t border-navy-border space-y-4">
+                            <div>
+                                <span class="text-xs font-bold text-crimson block mb-1.5"><i class="fas fa-check-circle mr-1.5"></i> 정량적 실적</span>
+                                <p class="text-xs text-slate-400 text-readable">
+                                    정확한 재고 트래킹으로 입고 흐름을 개선하고, 비주얼 매치 레이아웃 연출을 다변화해 신규 지점 유입 회원 가입 수치 및 판매율을 대폭 신장했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 4: 소셜 미디어 마케팅 및 비주얼 브랜딩 실험 (Col 7) -->
+                <div class="lg:col-span-7 border border-navy-border bg-navy-card/40 hover:border-slate-700 transition-all duration-300 p-8 sm:p-10 flex flex-col justify-between group relative rounded-xl">
+                    <div class="absolute top-0 left-0 w-[4px] h-0 group-hover:h-full bg-crimson transition-all duration-500 rounded-l-xl"></div>
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono mb-8">
+                            <span>04 / 브랜딩 & 크리에이티브</span>
+                            <span>상시 수행중</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight group-hover:text-electric transition-colors">
+                            개인 소셜 미디어 타겟 지향적 비주얼 커뮤니케이션 채널 기획 (@swim_with_mini)
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-6 text-readable">
+                            리빙 및 감도 높은 일상의 톤앤매너를 시각적으로 연출하고 소통하기 위해 기획된 인스타그램 브랜드 채널을 상시 개발하며, 대중적인 매스 타겟과 호흡하는 채널 커뮤니케이션 능력을 키워내고 있습니다.
+                        </p>
+
+                        <!-- 세부 요약 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 pt-8 border-t border-navy-border">
+                            <div>
+                                <span class="text-xs font-bold text-crimson block mb-2"><i class="fas fa-check-circle mr-1.5"></i> 중점 관리 요소</span>
+                                <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
+                                    <li>라이프스타일 관점의 모바일 친화 비주얼 제작</li>
+                                    <li>사진 및 영상 기반 채널 타겟 맞춤 기획</li>
+                                    <li>오디언스 참여 유도 및 메시지 CRM 관리</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-electric block mb-2"><i class="fas fa-magic mr-1.5"></i> 리테일 실무와의 시너지</span>
+                                <p class="text-xs text-slate-300 leading-relaxed text-readable">
+                                    오프라인뿐만 아니라 디지털 트렌드를 주도적으로 학습하고 마케팅 마인드셋을 함양하여 전방위 이커머스 트렌드에 발 빠르게 협업할 수 있습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 제안 및 연락처 (풋터 전면 배치) -->
+    <section id="contact" class="py-24 border-t border-navy-border bg-navy-card/30 relative z-30">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- 왼쪽 정보 타이틀 -->
+                <div class="lg:col-span-5">
+                    <div class="text-xs font-bold text-electric mb-4 tracking-wider">05 / 파트너십 구축 제안</div>
+                    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-none">
+                        함께 최고의<br>시너지를<br>설계하겠습니다.
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-8 text-readable max-w-md">
+                        7년간 축적된 최미은 님의 정교한 오프라인 운영 역량과 글로벌 몰타 근무 기반의 열린 협업 능력을 결합할 준비가 되어 있습니다. 더 깊은 검증이 필요하시다면 아래 채널을 이용해 자유롭게 연락해 주시기 바랍니다.
+                    </p>
+                    
+                    <!-- 첨부 서류 확인 영역 -->
+                    <div class="mt-8 pt-8 border-t border-navy-border">
+                        <span class="block text-xs text-slate-500 tracking-wider mb-4">공식 입사 지원 문서 검증 완료</span>
+                        <div class="inline-flex items-center space-x-3 bg-navy px-4 py-3 border border-navy-border text-xs rounded-lg">
+                            <i class="far fa-file-pdf text-crimson text-base"></i>
+                            <span class="text-slate-300 font-bold">Mieun_Choi_Resume.pdf</span>
+                            <span class="text-[9px] font-bold text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded-sm">검토 준비 완료</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 인터랙티브 연락처 카드 리스트 -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <!-- 이메일 주소 복사 카드 -->
+                    <button onclick="copyMailAddress()" class="text-left border border-navy-border bg-navy hover:border-electric p-8 transition-all duration-300 group focus:outline-none flex flex-col justify-between h-[180px] rounded-xl">
+                        <div class="flex justify-between items-start w-full">
+                            <span class="text-[10px] text-slate-500 font-bold">공식 이메일 주소</span>
+                            <i class="fas fa-copy text-slate-500 group-hover:text-electric transition-colors"></i>
+                        </div>
+                        <div>
+                            <span id="email-address" class="block text-lg font-bold text-white select-all group-hover:text-electric transition-colors">mieunnn@gmail.com</span>
+                            <span class="text-[9px] text-slate-500 mt-2 block"><i class="fas fa-hand-pointer mr-1"></i> 클릭하면 자동으로 주소가 복사됩니다.</span>
+                        </div>
+                    </button>
+
+                    <!-- 인스타그램 바로가기 링크 카드 -->
+                    <a href="https://instagram.com/swim_with_mini" target="_blank" rel="noopener noreferrer" class="border border-navy-border bg-navy hover:border-electric p-8 transition-all duration-300 group flex flex-col justify-between h-[180px] rounded-xl">
+                        <div class="flex justify-between items-start w-full">
+                            <span class="text-[10px] text-slate-500 font-bold">감성 비주얼 소통 채널</span>
+                            <i class="fab fa-instagram text-slate-500 group-hover:text-crimson transition-colors"></i>
+                        </div>
+                        <div>
+                            <span class="block text-lg font-bold text-white">@swim_with_mini</span>
+                            <span class="text-[9px] text-slate-500 mt-2 block">인스타그램 스토리 바로가기 <i class="fas fa-external-link-alt text-[8px] ml-1"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- 근무 기반 위치 카드 -->
+                    <div class="border border-navy-border bg-navy p-8 flex flex-col justify-between h-[180px] rounded-xl">
+                        <div class="flex justify-between items-start w-full">
+                            <span class="text-[10px] text-slate-500 font-bold">근무 거점 영역</span>
+                            <i class="fas fa-map-marker-alt text-slate-500"></i>
+                        </div>
+                        <div>
+                            <span class="block text-lg font-bold text-white">대한민국 대구광역시 상주</span>
+                            <span class="text-[9px] text-slate-500 mt-2 block">전국 지사 및 원격 협력 연계 지원 가능</span>
+                        </div>
+                    </div>
+
+                    <!-- 집중 희망 분야 카드 -->
+                    <div class="border border-navy-border bg-navy-card p-8 flex flex-col justify-between h-[180px] relative overflow-hidden rounded-xl">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-electric/5 rounded-full blur-xl pointer-events-none"></div>
+                        <div class="flex justify-between items-start w-full">
+                            <span class="text-[10px] text-slate-500 font-bold">주력 매칭 직무군</span>
+                            <i class="fas fa-crosshairs text-crimson animate-pulse"></i>
+                        </div>
+                        <div>
+                            <span class="block text-lg font-bold text-white">리테일 카테고리 기획 및 운영</span>
+                            <span class="text-[9px] text-slate-400 mt-2 block">오프라인 지점 관리 및 카테고리 운영 기획직군 제안</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- 하단 카피라이트 영역 -->
+            <div class="mt-20 pt-8 border-t border-navy-border flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 font-mono">
+                <div>© 2026 최미은. 모든 권리 보유.</div>
+                <div class="mt-4 sm:mt-0">디자인 레퍼런스 스위스 그리드 오마주 에디션</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 클립보드 복사 완료 토스트 알림 메시지 상자 -->
+    <div id="toast-notif" class="fixed bottom-6 left-6 bg-electric text-white text-xs font-bold tracking-wider py-3.5 px-6 rounded-lg shadow-2xl opacity-0 transform translate-y-4 transition-all duration-300 z-50 pointer-events-none flex items-center gap-2">
+        <i class="fas fa-check-circle"></i>
+        <span>이메일 주소가 성공적으로 복사되었습니다!</span>
+    </div>
+
+    <!-- 우측 하단 유동식 상단 이동(Back to Top) 버튼 -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 rounded-full glass-panel border border-navy-border hover:border-electric text-slate-300 hover:text-white flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 z-50 focus:outline-none shadow-lg hover:shadow-electric/25" aria-label="상단으로 스크롤">
+        <i class="fas fa-arrow-up text-sm"></i>
+    </button>
+
+    <script>
+        // 모바일 내비게이션 바 메뉴 서랍 토글 기능
+        const mobBtn = document.getElementById('mobile-menu-btn');
+        const mobMenu = document.getElementById('mobile-menu');
+        
+        mobBtn.addEventListener('click', () => {
+            mobMenu.classList.toggle('hidden');
+        });
+        
+        // 메뉴 링크 클릭 시 드로어 자동 닫힘 처리
+        mobMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobMenu.classList.add('hidden');
+            });
+        });
+
+        // 우측 하단 상단 이동 버튼 유동적 표시 로직
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                backToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }
+        });
+
+        // 상단 이동 부드럽게 스크롤링 기능 매핑
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 02 섹션: 리테일 역량 매처 탭 스위칭 로직
+        function activatePrinciple(principle) {
+            // 모든 연계 상세 컨테이너 영역 일시 숨김 처리
+            const containerIds = ['syn-obsess', 'syn-ownership', 'syn-deep', 'syn-global'];
+            containerIds.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            
+            // 클릭된 고유 가치 영역만 선택 활성화
+            document.getElementById(`syn-${principle}`).classList.remove('hidden');
+
+            // 기존 모든 원칙 버튼 라벨 스타일 초기화 (기본 회색 텍스트로 보정)
+            const labelIds = ['lbl-obsess', 'lbl-ownership', 'lbl-deep', 'lbl-global'];
+            labelIds.forEach(id => {
+                const label = document.getElementById(id);
+                label.className = "text-xs font-bold group-hover:text-white transition-colors text-slate-400";
+            });
+
+            // 현재 활성화 대상 버튼에만 '일렉트릭 블루' 컬러 포인트 매칭
+            document.getElementById(`lbl-${principle}`).className = "text-xs font-bold group-hover:text-white transition-colors text-electric";
+
+            // 상태 체크 표시 변경
+            const formattedPrinciple = principle === 'obsess' ? '고객_경험_최우선' :
+                                      principle === 'ownership' ? '주도적_오너십' :
+                                      principle === 'deep' ? '디테일_및_재고' : '글로벌_협업_역량';
+            document.getElementById('card-status-code').innerText = `활성화: ${formattedPrinciple}`;
+        }
+
+        // 클립보드 안정적 텍스트 복사 기능 구현
+        function copyMailAddress() {
+            const email = "mieunnn@gmail.com";
+            
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = email;
+            tempTextarea.setAttribute('readonly', '');
+            tempTextarea.style.position = 'absolute';
+            tempTextarea.style.left = '-9999px';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            
+            try {
+                const success = document.execCommand('copy');
+                if (success) {
+                    showToastNotification();
+                }
+            } catch (err) {
+                console.error('클립보드 복사 실행 중 오류가 발생했습니다.', err);
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        // 토스트 팝업 제어 로직
+        function showToastNotification() {
+            const toast = document.getElementById('toast-notif');
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
